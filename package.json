@@ -1,0 +1,18 @@
+{
+  "name": "obi-one",
+  "version": "2.0.0",
+  "description": "Argue football with Obi Mikel",
+  "main": "server/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "@google/generative-ai": "^0.21.0",
+    "node-fetch": "^3.3.2",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,248 @@
+/* Mikel sprite — composed from CSS shapes */
+
+.mikel-sprite {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 460px;
+}
+
+/* HEAD */
+.head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 180px;
+  background: radial-gradient(ellipse at 35% 30%, var(--skin-light), var(--skin) 70%);
+  border-radius: 50% 50% 45% 45%;
+  z-index: 3;
+  box-shadow: inset -8px -10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* HAIR — 3 spikes leaning right */
+.hair {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  z-index: 4;
+}
+
+.spike {
+  position: absolute;
+  width: 32px;
+  height: 50px;
+  background: var(--hair);
+  border-radius: 60% 40% 0 0 / 100% 100% 0 0;
+}
+
+.spike-1 {
+  left: 18px;
+  transform: rotate(-12deg);
+  height: 44px;
+}
+
+.spike-2 {
+  left: 58px;
+  transform: rotate(8deg);
+  height: 56px;
+}
+
+.spike-3 {
+  left: 100px;
+  transform: rotate(20deg);
+  height: 48px;
+}
+
+/* EYEBROWS */
+.eyebrow {
+  position: absolute;
+  top: 60px;
+  width: 32px;
+  height: 6px;
+  background: var(--hair);
+  border-radius: 4px;
+  z-index: 5;
+  transition: transform 200ms ease;
+}
+
+.eyebrow-left {
+  left: 28px;
+}
+
+.eyebrow-right {
+  right: 28px;
+}
+
+body[data-state="speaking"] .eyebrow-left {
+  transform: rotate(15deg) translateY(2px);
+}
+
+body[data-state="speaking"] .eyebrow-right {
+  transform: rotate(-15deg) translateY(2px);
+}
+
+/* EYES — black ovals (per spec, no white circles) */
+.eye {
+  position: absolute;
+  top: 74px;
+  width: 18px;
+  height: 22px;
+  background: #050505;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.eye-left {
+  left: 38px;
+}
+
+.eye-right {
+  right: 38px;
+}
+
+/* MOUTH */
+.mouth {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 6px;
+  background: #1a0d06;
+  border-radius: 0 0 14px 14px;
+  z-index: 6;
+  transition: all 100ms ease;
+}
+
+body[data-state="speaking"] .mouth {
+  width: 26px;
+  height: 18px;
+  background: #0a0505;
+  border-radius: 50%;
+  animation: mouthFlap 0.25s infinite alternate;
+}
+
+@keyframes mouthFlap {
+  0%   { height: 6px;  width: 22px; }
+  100% { height: 22px; width: 28px; }
+}
+
+/* BEARD — covers bottom half of head */
+.beard {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 90px;
+  background: var(--beard);
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  z-index: 4;
+  clip-path: ellipse(75px 60px at 50% 70%);
+}
+
+/* TORSO — Chelsea blue with subtle stripes */
+.torso {
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  background: var(--chelsea-blue);
+  border-radius: 12px 12px 8px 8px;
+  z-index: 2;
+  box-shadow: inset -8px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.stripe {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stripe-1 { top: 30px; }
+.stripe-2 { top: 60px; }
+.stripe-3 { top: 90px; }
+
+/* ARMS */
+.arm {
+  position: absolute;
+  top: 200px;
+  width: 32px;
+  height: 130px;
+  background: linear-gradient(180deg, var(--skin) 0%, var(--skin-light) 100%);
+  border-radius: 16px;
+  z-index: 1;
+  transform-origin: top center;
+  transition: transform 200ms ease;
+}
+
+.arm-left {
+  left: 14px;
+  transform: rotate(8deg);
+}
+
+.arm-right {
+  right: 14px;
+  transform: rotate(-8deg);
+}
+
+body[data-state="speaking"] .arm-left {
+  animation: waveLeft 0.5s infinite alternate;
+}
+
+body[data-state="speaking"] .arm-right {
+  animation: waveRight 0.5s infinite alternate;
+}
+
+@keyframes waveLeft {
+  0%   { transform: rotate(8deg);   }
+  100% { transform: rotate(-35deg); }
+}
+
+@keyframes waveRight {
+  0%   { transform: rotate(-8deg); }
+  100% { transform: rotate(40deg); }
+}
+
+/* LEGS */
+.leg {
+  position: absolute;
+  top: 360px;
+  width: 38px;
+  height: 100px;
+  background: linear-gradient(180deg, #0a0a0a, #1a1a1a);
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.leg::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 50px;
+  height: 16px;
+  background: #050505;
+  border-radius: 8px 12px 4px 4px;
+}
+
+.leg-left {
+  left: 60px;
+}
+
+.leg-right {
+  right: 60px;
+}
+
+.leg-right::after {
+  border-radius: 12px 8px 4px 4px;
+}

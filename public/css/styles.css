@@ -1,0 +1,62 @@
+:root {
+  --bg: #0a0a0a;
+  --chelsea-blue: #034694;
+  --chelsea-green: #1f8a2e;
+  --neon-green: #00e676;
+  --skin: #5C3317;
+  --skin-light: #7a4523;
+  --beard: #1a0d06;
+  --hair: #060606;
+  --electric-blue: #00BFFF;
+  --speech-bg: #ffffff;
+  --speech-text: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 1280px;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+textarea {
+  font-family: inherit;
+}
+
+/* State-driven global rules */
+body[data-state="speaking"] .mikel-speech {
+  display: block;
+}
+
+body[data-state="loading"] .wire {
+  opacity: 1;
+}

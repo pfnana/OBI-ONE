@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OBI ONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sprite.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/stage.css">
+</head>
+<body data-state="homepage">
+  <main class="stage">
+
+    <h1 class="logo">OBI ONE</h1>
+
+    <img class="betwinner-logo" src="/img/betwinner-logo.png" alt="Bet Winner">
+
+    <img class="chelsea-logo" src="/img/chelsea-logo.png" alt="Chelsea">
+
+    <div class="sprite-container">
+      <div class="mikel-sprite" id="mikel">
+        <div class="head">
+          <div class="hair">
+            <span class="spike spike-1"></span>
+            <span class="spike spike-2"></span>
+            <span class="spike spike-3"></span>
+          </div>
+          <div class="eyebrow eyebrow-left"></div>
+          <div class="eyebrow eyebrow-right"></div>
+          <div class="eye eye-left"></div>
+          <div class="eye eye-right"></div>
+          <div class="mouth"></div>
+          <div class="beard"></div>
+        </div>
+        <div class="torso">
+          <span class="stripe stripe-1"></span>
+          <span class="stripe stripe-2"></span>
+          <span class="stripe stripe-3"></span>
+        </div>
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"></div>
+        <div class="leg leg-left"></div>
+        <div class="leg leg-right"></div>
+      </div>
+
+      <div class="mic-stand">
+        <div class="mic-head"></div>
+        <div class="mic-pole"></div>
+        <div class="mic-base"></div>
+      </div>
+
+      <div class="thinking-bubble hidden" id="thinkingBubble">
+        <span class="bubble-tail"></span>
+        Mikel is thinking, mayte<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+      </div>
+    </div>
+
+    <div class="mikel-speech hidden" id="mikelSpeech"></div>
+
+    <div class="table">
+      <div class="table-top"></div>
+      <div class="table-body"></div>
+      <img class="football" src="/img/football.png" alt="Football">
+    </div>
+
+    <div class="audio-dots" id="audioDots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <svg class="wire" id="wire" viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <path id="wirePath" d="M 60 230 Q 320 100, 600 180 T 1140 130" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    </svg>
+
+    <div class="samsung-phone" id="phone">
+      <div class="phone-frame">
+        <div class="phone-speaker"></div>
+        <div class="phone-camera"></div>
+        <div class="phone-screen" id="phoneScreen">
+
+          <div class="screen screen-home active" data-screen="home">
+            <div class="status-bar">SAMSUNG</div>
+            <div class="app-grid">
+              <button class="app messages-app" id="openMessages">
+                <div class="app-icon">&#9993;</div>
+                <div class="app-label">Messages</div>
+              </button>
+              <button class="app phone-app" id="openPhone">
+                <div class="app-icon">&#9990;</div>
+                <div class="app-label">Phone</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="screen screen-messages" data-screen="messages">
+            <div class="status-bar">SAMSUNG</div>
+            <header class="msg-header">
+              <button class="back-btn" id="msgBack">&larr;</button>
+              <span>Homepage</span>
+            </header>
+            <div class="msg-input-area">
+              <textarea id="msgInput" placeholder="Argue with Obi..." rows="6"></textarea>
+              <button class="send-btn" id="sendMsg" aria-label="Send">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="screen screen-phone" data-screen="phone">
+            <div class="status-bar">SAMSUNG</div>
+            <div class="recording-label">Recording...</div>
+            <div class="mic-bars" id="micBars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="phone-actions">
+              <button class="action-btn cancel" id="cancelRecord" aria-label="Cancel">&times;</button>
+              <button class="action-btn confirm" id="confirmRecord" aria-label="Confirm">&check;</button>
+            </div>
+          </div>
+
+        </div>
+        <div class="phone-buttons">
+          <div class="recent-btn"></div>
+          <div class="home-btn"></div>
+          <div class="back-btn-physical"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/textTransformer.js"></script>
+  <script src="js/spriteController.js"></script>
+  <script src="js/phoneController.js"></script>
+  <script src="js/wireAnimation.js"></script>
+  <script src="js/audioVisualizer.js"></script>
+  <script src="js/micVisualizer.js"></script>
+  <script src="js/speechRecognition.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
