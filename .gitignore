@@ -7,3 +7,4 @@ attachments/
 .DS_Store
 .env.example
 .claude/
+CLAUDE.md
